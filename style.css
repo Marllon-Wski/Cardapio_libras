@@ -1,0 +1,702 @@
+  :root {
+    --ink: #161921;
+    --cream: #F7EFE1;
+    --tomato: #ff00aa;
+    --basil: #00c3ff;
+    --gold: #ff0aad;
+    --paper: #ffffff;
+    --ink-soft: #21c9cf;
+    --cor-letra-comanda: #ffffff;
+    --cor-btn-finalizar: #0004ff;
+    --fundo-btn-finalizar: #ff46ff;
+    --tamanho-fonte-pequena: 15px;
+    --tamanho-fonte-grande: 30px;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    min-height: 100vh;
+  }
+
+  /* ---------------- NAVEGAÇÃO RÁPIDA (BARRA LATERAL RETRÁTIL) ---------------- */
+  .nav-toggle {
+    position: fixed;
+    top: 28px;
+    left: 28px;
+    z-index: 50;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(217, 164, 65, 0.4);
+    background: var(--ink);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: left 0.25s ease, background 0.15s ease;
+  }
+
+  .nav-toggle:hover {
+    background: #2c2320;
+  }
+
+  .nav-toggle svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  body.nav-aberta .nav-toggle {
+    left: 278px;
+  }
+
+  .nav-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 250px;
+    background: #171210;
+    border-right: 1px solid rgba(217, 164, 65, 0.2);
+    z-index: 40;
+    padding: 96px 28px 28px;
+    transform: translateX(-100%);
+    transition: transform 0.28s ease;
+    overflow-y: auto;
+  }
+
+  .nav-lateral.aberta {
+    transform: translateX(0);
+  }
+
+  .nav-lateral h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #a89c8d;
+    margin: 0 0 18px;
+  }
+
+  .nav-lateral ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .nav-lateral a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-decoration: none;
+    color: var(--cream);
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.02rem;
+    padding: 10px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease, padding-left 0.15s ease;
+  }
+
+  .nav-lateral a.sub {
+    font-size: 0.88rem;
+    padding-left: 20px;
+    opacity: 0.85;
+  }
+
+  .nav-lateral a:hover {
+    background: rgba(217, 164, 65, 0.1);
+    color: var(--gold);
+    padding-left: 16px;
+  }
+
+  .nav-lateral a.sub:hover {
+    padding-left: 26px;
+  }
+
+  .nav-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 35;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  .nav-overlay.ativo {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ---------------- CARDÁPIO (ESQUERDA) ---------------- */
+  .cardapio {
+    padding: 56px 64px;
+    max-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .marca {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+
+  .marca .display {
+    font-size: 2.4rem;
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .marca span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--basil);
+    background: rgba(168, 16, 87, 0.466);
+    padding: 4px 8px;
+    border-radius: 3px;
+  }
+
+  .subtitulo {
+    color: #c9bfb2;
+    font-size: 0.95rem;
+    margin-bottom: 48px;
+    max-width: 52ch;
+  }
+
+  .secao {
+    margin-top: 56px;
+    margin-bottom: 56px;
+    scroll-margin-top: 32px;
+  }
+
+  .secao-titulo {
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 56px;
+    margin-bottom: 6px;
+  }
+
+  .secao-titulo::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+    opacity: 0.5;
+  }
+
+  .secao-legenda {
+    color: #a89c8d;
+    font-size: 0.86rem;
+    margin-bottom: 26px;
+    max-width: 56ch;
+  }
+
+  .passo-titulo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 16px;
+  }
+
+  /* --------- cards de opção (radio) para bases e molhos --------- */
+  .opcoes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+
+  @media (max-width:1200px) {
+    .opcoes-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .opcao-card {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+
+  .opcao-card input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .opcao-foto {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px 10px 0 0;
+    display: block;
+    border: 1px solid rgba(247, 239, 225, 0.14);
+    border-bottom: none;
+    /* margin-top: 150px; */
+  }
+
+  .opcao-card:has(input:checked) .opcao-foto {
+    border-color: var(--tomato);
+  }
+
+  .opcao-conteudo {
+    border: 1px solid rgba(247, 239, 225, 0.14);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    padding: 18px 18px;
+    /* height: 65%; */
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .opcao-card:has(input:checked) .opcao-conteudo {
+    border-color: var(--tomato);
+    background: rgba(193, 68, 14, 0.08);
+  }
+
+  .opcao-titulo {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 1.05rem;
+    color: var(--cream);
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .opcao-titulo .preco {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--gold);
+    white-space: nowrap;
+  }
+
+  .opcao-perfil {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--basil);
+    background: rgba(75, 107, 58, 0.15);
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+
+  .opcao-desc {
+    color: #a89c8d;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+
+  .opcao-ingredientes {
+    color: #786e62;
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .opcao-ingredientes b {
+    color: #948a7d;
+  }
+
+  .opcao-modos {
+    display: flex;
+    gap: 14px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed rgba(247, 239, 225, 0.14);
+  }
+
+  .opcao-modos label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: #c9bfb2;
+    cursor: pointer;
+  }
+
+  .btn-montar {
+    background: rgba(168, 16, 87, 0.466);
+    color: var(--paper);
+    border: none;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+    /* margin-top: 150px; */
+  }
+
+  .btn-montar:hover {
+    background: rgba(168, 16, 87, 0.466);
+  }
+
+  /* --------- mapa da descoberta --------- */
+  .combos-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  @media (max-width:1200px) {
+    .combos-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .combo-card {
+    border: 1px solid rgba(217, 164, 65, 0.25);
+    border-radius: 10px;
+    padding: 18px;
+    background: rgba(217, 164, 65, 0.05);
+  }
+
+  .combo-fotos {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .combo-fotos img {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 1px solid rgba(217, 164, 65, 0.3);
+  }
+
+  .combo-mais {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  .combo-titulo {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--gold);
+    margin-bottom: 6px;
+    margin-top: 10px;
+  }
+
+  .combo-ingredientes {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: #c9bfb2;
+    margin-bottom: 8px;
+  }
+
+  .combo-motivo {
+    color: #a89c8d;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+
+  .btn-combo {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 8px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .btn-combo:hover {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  .opcao-card:focus-visible,
+  .btn-montar:focus-visible,
+  .btn-combo:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  /* ---------------- PEDIDO (DIREITA) — estilo "comanda" ---------------- */
+  .pedido-wrap {
+    background: #171210;
+    padding: 40px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+
+  .comanda {
+    background: var(--ink);
+    color: var(--ink);
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    clip-path: polygon(0% 1%, 4% 0%, 8% 1%, 12% 0%, 16% 1%, 20% 0%, 24% 1%, 28% 0%, 32% 1%, 36% 0%,
+        40% 1%, 44% 0%, 48% 1%, 52% 0%, 56% 1%, 60% 0%, 64% 1%, 68% 0%, 72% 1%, 76% 0%,
+        80% 1%, 84% 0%, 88% 1%, 92% 0%, 96% 1%, 100% 0%,
+        100% 99%, 96% 100%, 92% 99%, 88% 100%, 84% 99%, 80% 100%, 76% 99%, 72% 100%,
+        68% 99%, 64% 100%, 60% 99%, 56% 100%, 52% 99%, 48% 100%, 44% 99%, 40% 100%,
+        36% 99%, 32% 100%, 28% 99%, 24% 100%, 20% 99%, 16% 100%, 12% 99%, 8% 100%, 4% 99%, 0% 100%);
+    padding: 36px 30px 28px;
+    font-family: 'IBM Plex Mono', monospace;
+    overflow: hidden;
+  }
+
+  .comanda-head {
+    text-align: center;
+    border-bottom: 1px dashed #c9bfae;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+  }
+
+  .comanda-head .display {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--tomato);
+  }
+
+  .comanda-head small {
+    display: block;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.65rem;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  .comanda-lista {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-right: 4px;
+  }
+
+  .vazio {
+    text-align: center;
+    color: var(--cor-letra-comanda);
+    font-size: 0.85rem;
+    margin-top: 40px;
+    line-height: 1.6;
+  }
+
+  .linha-pedido {
+    display: grid;
+    grid-template-columns: 44px auto 1fr auto;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+  }
+
+  .linha-foto {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #e4dac8;
+  }
+
+  .linha-nome {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .linha-nome b {
+    font-family: 'Fraunces', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--cream);
+  }
+
+  .linha-nome em {
+    font-style: normal;
+    color: var(--cream);
+    font-size: 0.7rem;
+  }
+
+  .qtd-controle {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #f0e9da;
+    border-radius: 20px;
+    padding: 3px 6px;
+  }
+
+  .qtd-controle button {
+    width: 20px;
+    height: 20px;
+    border: none;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    cursor: pointer;
+    font-size: 0.8rem;
+    line-height: 1;
+  }
+
+  .qtd-controle span {
+    min-width: 14px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  .linha-preco {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .comanda-total {
+    border-top: 1px dashed #c9bfae;
+    margin-top: 18px;
+    padding-top: 16px;
+  }
+
+  .linha-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+  }
+
+  .linha-total.grande {
+    font-family: 'Fraunces', serif;
+    font-size: 1.3rem;
+    color: var(--cor-letra-comanda);
+    font-weight: 600;
+    margin-top: 10px;
+  }
+
+  .btn-finalizar {
+    display: block;
+    width: 100%;
+    margin-top: 18px;
+    background: var(--fundo-btn-finalizar);
+    color: var(--cor-btn-finalizar);
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: 'IBM Plex Mono', monospace;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    cursor: pointer;
+  }
+
+  .btn-finalizar:hover {
+    background: #a83a0c;
+  }
+
+  .btn-limpar {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    background: transparent;
+    border: none;
+    color: #a89c8d;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    padding: 6px;
+  }
+
+  .btn-limpar:hover {
+    color: var(--tomato);
+  }
+
+  form.inline {
+    display: contents;
+  }
+
+  @media (max-width:900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pedido-wrap {
+      position: relative;
+      height: auto;
+      padding: 24px;
+    }
+
+    .comanda {
+      height: auto;
+    }
+
+    .cardapio {
+      padding: 32px 24px;
+      max-height: none;
+    }
+
+    body.nav-aberta .nav-toggle {
+      left: 28px;
+    }
+  }
