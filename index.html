@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cróc & Cia — Cardápio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir navegação do cardápio" aria-expanded="false">
+    <svg id="iconAbrir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+    <svg id="iconFechar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="display:none;">
+      <line x1="18" y1="6" x2="6" y2="18" />
+      <line x1="6" y1="6" x2="18" y2="18" />
+    </svg>
+  </button>
+
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <nav class="nav-lateral" id="navLateral">
+    <h3>Ir para</h3>
+    <ul>
+      <li><a href="#monte-seu-prato" class="nav-link">Monte seu Prato</a></li>
+      <li><a href="#passo-2" class="nav-link sub">↳ Passo 2 · Molhos</a></li>
+      <li><a href="#mapa-descoberta" class="nav-link sub">↳ Combos do Chef</a></li>
+    </ul>
+  </nav>
+
+  <div class="layout">
+
+    <!-- ================= CARDÁPIO (ESQUERDA) ================= -->
+    <main class="cardapio">
+      <div class="marca">
+        <span class="display">Cróc & Cia</span>
+        <span>Snack Bar Asiático</span>
+      </div>
+      <p class="subtitulo">Frito, molhado e viciante. Monte seu prato em dois passos: escolha sua base e seu molho — ou confie nas sugestões do chef.</p>
+
+      <!-- ---------- MONTE SEU PRATO ---------- -->
+      <section class="secao" id="monte-seu-prato">
+        <h2 class="secao-titulo">Monte seu Prato</h2>
+        <p class="secao-legenda">Escolha 1 base e 1 molho incluso por porção.</p>
+
+        <form id="formMontarPrato">
+          <p class="passo-titulo">Passo 1 — Escolha sua Base Cróc</p>
+          <div class="opcoes-grid" id="gridBases"><!-- preenchido via JS --></div>
+
+          <p class="passo-titulo" id="passo-2">Passo 2 — Escolha seu Molho (1 incluso)</p>
+          <div class="opcoes-grid" id="gridMolhos"><!-- preenchido via JS --></div>
+        </form>
+      </section>
+
+      <button type="submit" form="formMontarPrato" class="btn-montar" id="btnMontar">Adicionar ao Pedido</button>
+
+      <!-- ---------- MAPA DA DESCOBERTA ---------- -->
+      <section class="secao" id="mapa-descoberta">
+        <h2 class="secao-titulo">Mapa da Descoberta</h2>
+        <p class="secao-legenda">Como você vai chuchar hoje? Dicas do chef para elevar o seu paladar.</p>
+
+        <div class="combos-grid" id="gridCombos"><!-- preenchido via JS --></div>
+      </section>
+
+    </main>
+
+    <!-- ================= PEDIDO (DIREITA) ================= -->
+    <aside class="pedido-wrap">
+      <div class="comanda">
+        <div class="comanda-head">
+          <span class="display">Sua Comanda</span>
+          <small id="dataHora">Mesa não identificada</small>
+        </div>
+
+        <div class="comanda-lista" id="comandaLista">
+          <!-- preenchido via JS -->
+        </div>
+
+        <div class="comanda-total">
+          <div class="linha-total">
+            <span>Itens</span>
+            <span id="totalItens">0</span>
+          </div>
+          <div class="linha-total">
+            <span>Taxa de serviço (10%)</span>
+            <span id="totalTaxa">R$ 0,00</span>
+          </div>
+          <div class="linha-total grande">
+            <span>Total</span>
+            <span id="totalGeral">R$ 0,00</span>
+          </div>
+
+          <button type="button" class="btn-finalizar" id="btnFinalizar" disabled style="opacity:.4;cursor:not-allowed;">
+            Finalizar Pedido
+          </button>
+
+          <button type="button" class="btn-limpar" id="btnLimpar" style="display:none;">Limpar comanda</button>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- ================= VLIBRAS (TRADUTOR DE LIBRAS) ================= -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
